@@ -45,15 +45,19 @@ export default function Testimonials() {
       className="flex h-full flex-col justify-between"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
     >
       <div>
-        <h2 className="text-3xl font-bold tracking-tight text-[#110B2E]">What Our Clients Say</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-[#110B2E] sm:text-3xl">
+          What Our Clients Say
+        </h2>
         <p className="mt-1 text-sm text-[#5A5572]">
           Trusted by businesses worldwide for quality and reliability.
         </p>
       </div>
 
-      <div className="perspective-1200 mt-6 min-h-[190px]">
+      <div className="perspective-1200 mt-6 min-h-[210px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -61,7 +65,7 @@ export default function Testimonials() {
             animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
             exit={{ opacity: 0, rotateX: 18, y: -20, scale: 0.96 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white p-7 shadow-xl shadow-indigo-950/5"
+            className="relative overflow-hidden rounded-3xl border border-purple-200/80 bg-white p-5 shadow-xl shadow-indigo-950/5 sm:p-7"
           >
             {/* Animated auto-advance progress bar */}
             <motion.div
@@ -72,21 +76,24 @@ export default function Testimonials() {
               className="absolute inset-x-0 top-0 h-1 origin-left bg-gradient-to-r from-[#2E1065] via-[#7C3AED] to-[#A855F7]"
             />
 
-            <div className="flex items-start gap-3">
-              <span className="select-none font-serif text-4xl leading-none text-[#4C1D95]">“</span>
-              <p className="text-base font-medium leading-relaxed text-[#140B3A] sm:text-lg">
+            <div className="flex items-start gap-2.5 sm:gap-3">
+              <span className="select-none font-serif text-3xl leading-none text-[#4C1D95] sm:text-4xl">
+                “
+              </span>
+              <p className="text-sm font-medium leading-relaxed text-[#140B3A] sm:text-lg">
                 {current.quote}
               </p>
             </div>
 
-            <div className="mt-6 flex items-center gap-3.5 pl-7">
+            <div className="mt-5 flex items-center gap-3.5 pl-4 sm:mt-6 sm:pl-7">
               <img
                 src={current.avatar}
                 alt={current.name}
-                className="h-12 w-12 rounded-full object-cover ring-2 ring-purple-300"
+                loading="lazy"
+                className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-purple-300"
               />
-              <div>
-                <p className="text-sm font-bold text-[#140B3A]">{current.name}</p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-[#140B3A]">{current.name}</p>
                 <p className="text-xs text-[#5A5572]">{current.role}</p>
               </div>
             </div>
