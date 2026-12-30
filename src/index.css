@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --color-indigo: #140B3A;
+  --color-indigo-mid: #1E0B4B;
+  --color-purple-cta: #3B0764;
+  --color-purple-accent: #7C3AED;
+  --color-surface-light: #F7F7FB;
+  --color-ink-dark: #110B2E;
+  --color-ink-muted: #5A5572;
+}
+
+html,
+body {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  background-color: var(--color-surface-light);
+  color: var(--color-ink-dark);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.silk-fade-bg {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(20, 11, 58, 0.07), transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F4FB 55%, #ECEAF7 100%);
+}
+
+/* Tactile 3D Button with Shimmer Sweep */
+.btn-3d {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+  box-shadow: 0 8px 20px -6px rgba(46, 16, 101, 0.45),
+    0 2px 0 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+.btn-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 28px -8px rgba(76, 29, 149, 0.6),
+    0 2px 0 0 rgba(255, 255, 255, 0.3) inset;
+}
+
+.btn-3d:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-3d:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Continuous 3D-feel Product Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.product-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.product-marquee-wrapper:hover .product-marquee-track {
+  animation-play-state: paused;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
